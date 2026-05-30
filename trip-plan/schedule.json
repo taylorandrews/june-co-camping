@@ -1,0 +1,28 @@
+{
+  "trip_name": "June CO Camping Trip",
+  "subtitle": "Pine Creek backpacking with Laura",
+  "start": "2026-06-07",
+  "end": "2026-06-14",
+  "date_note": "Confirmed: Sun 6/7 – Sun 6/14, 2026.",
+  "targets": [
+    "Top lake (Pine Creek)",
+    "Mt. Harvard — 14er",
+    "Mt. Columbia — 14er"
+  ],
+  "phases": {
+    "prep":  { "label": "Prep",          "color": "#d9a441" },
+    "drive": { "label": "Drive to CO",   "color": "#6b86b3" },
+    "trail": { "label": "On the trail",  "color": "#5bbf73" },
+    "home":  { "label": "Drive home",    "color": "#28c0a8" }
+  },
+  "days": [
+    { "date": "2026-06-07", "phase": "prep", "title": "Laura home + pack", "location": "Kansas City", "items": ["Laura home ~10am (off a 28-hr shift)", "Pack & prep the gear", "Rest up — early night"] },
+    { "date": "2026-06-08", "phase": "drive", "title": "Drive KC → Denver", "location": "KC → Louisville, CO", "items": ["Drive KC to Denver", "Sleep in Louisville"] },
+    { "date": "2026-06-09", "phase": "trail", "title": "Up to BV → trailhead → hike in", "location": "Louisville → BV → Pine Creek TH", "items": ["Breakfast in Louisville", "Head up to BV, get camp-ready", "Drive to the trailhead by ~2pm", "Hike in, find a dispersed site along the creek", "Night 1 in the tent"], "hike": { "name": "Pine Creek Trail — hike in", "dist": "~5 mi", "gain": "~1,500 ft", "note": "Dispersed site along the creek, 4–8 mi in" } },
+    { "date": "2026-06-10", "phase": "trail", "title": "Hike up (Night 2)", "location": "Pine Creek drainage", "items": ["Wake in the tent", "Break camp, hit the trail", "Hike up, make camp higher", "Night 2 in the tent"], "hike": { "name": "Up Pine Creek", "dist": "~3 mi", "gain": "~1,200 ft", "note": "Move camp higher toward the lake" } },
+    { "date": "2026-06-11", "phase": "trail", "title": "Daypack to the top lake (Night 3)", "location": "Upper Pine Creek", "items": ["Wake in the tent", "Daypack only", "Hike to the top lake / optional peak", "Back to camp", "Night 3 in the tent"], "hike": { "name": "Day hike to the top lake", "dist": "~6 mi round trip", "gain": "~1,500 ft", "note": "Lake; optional 14er attempt (Harvard / Columbia)" } },
+    { "date": "2026-06-12", "phase": "home", "title": "Hike out → Louisville", "location": "Trailhead → BV → Louisville", "items": ["Early start — hike down to the car", "Drive to the BV house, drop the camping gear", "Drive down to Louisville", "Sleep in Louisville"], "hike": { "name": "Hike out to the trailhead", "dist": "~8 mi", "gain": "downhill", "note": "Early start" } },
+    { "date": "2026-06-13", "phase": "home", "title": "Drive back to KC", "location": "Louisville → Kansas City", "items": ["Wake in Louisville", "Drive back to KC"] },
+    { "date": "2026-06-14", "phase": "home", "title": "Unpack + reset", "location": "Kansas City", "items": ["Unpack & dry out the gear", "Prep for the week"] }
+  ]
+}

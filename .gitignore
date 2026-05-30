@@ -1,0 +1,32 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- Secrets ---
+.env
+.env.*
+*.pem
+*.key
+
+# --- macOS / editors ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# --- Logs / temp ---
+*.log
+*.tmp
+*.bak
+tmp/
+
+# --- Large art exports ---
+assets/exports/*
+!assets/exports/.gitkeep
+*.mp4
+*.mov
+*.zip

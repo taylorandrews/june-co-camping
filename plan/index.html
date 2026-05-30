@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trip Plan & Checklist — June CO Camping 2026</title>
+  <style>
+    :root {
+      --bg: #11151f; --card: #1b2130; --card2: #232b3d; --ink: #eef1f7;
+      --muted: #98a1b5; --line: #2c3344; --accent: #ff5e3a; --ok: #28e0c8; --gold: #d9a441;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink);
+      font: 14.5px/1.5 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+    a { color: var(--ok); }
+
+    header { position: sticky; top: 0; z-index: 20; background: rgba(17,21,31,.95);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+      padding: 12px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 16px; }
+    header .nav { font-size: 13px; }
+    header .tools { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn { background: var(--card2); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 8px; padding: 6px 11px; font: inherit; font-size: 12.5px; cursor: pointer; }
+    .btn:hover { border-color: var(--accent); }
+    .progress { font-size: 12.5px; color: var(--muted); }
+    .progress b { color: var(--ok); }
+
+    main { max-width: 880px; margin: 0 auto; padding: 18px 16px 80px; }
+
+    /* primary checklist */
+    .primary { background: var(--card); border: 1px solid var(--line);
+      border-left: 5px solid var(--gold); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+    .primary h2 { margin: 0 0 4px; font-size: 14px; }
+    .primary .sub { color: var(--muted); font-size: 12.5px; margin-bottom: 10px; }
+
+    /* summary stats */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 8px; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 14px; text-align: center; }
+    .stat .big { font-size: 26px; font-weight: 800; line-height: 1; }
+    .stat .lbl { font-size: 11.5px; color: var(--muted); margin-top: 5px; text-transform: uppercase; letter-spacing: .5px; }
+    .stat.played .big { color: var(--ok); } .stat.planned .big { color: var(--accent); }
+    .goal { background: var(--card); border: 1px dashed var(--line); border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .goal b { color: var(--ink); }
+    .goal .targets { margin-top: 10px; display: grid; gap: 6px; }
+    .bar { height: 7px; background: #0e121b; border-radius: 6px; margin-top: 7px; overflow: hidden; }
+    .bar > span { display: block; height: 100%; background: var(--ok); width: 0; transition: width .2s; }
+
+    /* sections + days (nested collapsibles) */
+    details { border-radius: 12px; }
+    summary { list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    .section { background: var(--card); border: 1px solid var(--line);
+      border-left: 5px solid var(--line); margin-bottom: 12px; }
+    .section > summary { padding: 13px 16px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .section > summary .pl { font-weight: 700; font-size: 15px; }
+    .section > summary .meta { color: var(--muted); font-size: 12.5px; }
+    .section > summary .meta b { color: var(--ink); }
+    .section > summary .chev { margin-left: auto; color: var(--muted); transition: transform .15s; }
+    .section[open] > summary .chev { transform: rotate(90deg); }
+    .section .inner { padding: 0 12px 12px; }
+
+    .day { background: var(--card2); border: 1px solid var(--line); border-left: 4px solid var(--line);
+      margin: 8px 0; }
+    .day > summary { padding: 10px 13px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .day > summary .date { font-weight: 700; }
+    .day > summary .ttl { color: var(--ink); }
+    .day > summary .badge { font-size: 11px; padding: 1px 7px; border-radius: 20px; background: #0e121b; color: var(--muted); }
+    .day > summary .badge.hike-badge { color: var(--accent); }
+    .day > summary .badge.stay-set { color: var(--ok); border: 1px solid rgba(40,224,200,.4); }
+    .day > summary .pushright { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+    .day .body { padding: 4px 14px 14px; border-top: 1px solid var(--line); }
+
+    .locked { background: rgba(40,224,200,.10); border: 1px solid rgba(40,224,200,.35);
+      color: var(--ok); border-radius: 8px; padding: 7px 11px; margin: 11px 0; font-size: 13px; }
+    .known { background: #0e121b; border-radius: 9px; padding: 10px 12px; margin: 11px 0; font-size: 13.5px; }
+    .known div { margin: 2px 0; } .known .lbl { color: var(--muted); }
+
+    h4 { margin: 15px 0 7px; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+    .field { display: flex; flex-direction: column; gap: 3px; margin-bottom: 9px; }
+    .field label { font-size: 12px; color: var(--muted); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    input[type=text], select, textarea {
+      background: #0e121b; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 7px; padding: 7px 9px; font: inherit; font-size: 13.5px; width: 100%; }
+    textarea { min-height: 54px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: #5c6479; }
+    .checks { display: grid; gap: 6px; }
+    .checks.cols { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .chk { display: flex; align-items: center; gap: 8px; font-size: 13.5px;
+      background: #0e121b; border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; cursor: pointer; }
+    .chk input { width: 16px; height: 16px; accent-color: var(--ok); cursor: pointer; }
+    .chk.done { border-color: var(--ok); color: var(--ok); }
+    .chk.bagged.done { border-color: var(--accent); color: var(--accent); }
+    .chk.bagged input { accent-color: var(--accent); }
+    .inline { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+    .inline .grow { flex: 1; min-width: 140px; }
+
+    @media print {
+      header { position: static; } .tools, .nav, .btn { display: none !important; }
+      details { break-inside: avoid; } body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Trip Plan &amp; Checklist 🏕️</h1>
+    <span class="nav"><a href="../">← Calendar &amp; map</a></span>
+    <div class="tools">
+      <span class="progress" id="progress">—</span>
+      <button class="btn" id="expand">Expand all</button>
+      <button class="btn" id="collapse">Collapse all</button>
+      <button class="btn" id="export">Export JSON</button>
+      <button class="btn" onclick="window.print()">Print</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="primary" id="primary"></div>
+    <div class="stats" id="stats"></div>
+    <div class="goal" id="goal"></div>
+    <div id="sections"></div>
+  </main>
+
+  <script>
+    const KEY = "june-camping-plan-v1";
+    const store = JSON.parse(localStorage.getItem(KEY) || "{}");
+    const save = () => localStorage.setItem(KEY, JSON.stringify(store));
+    const get = (d,f) => (store[d]||{})[f];
+    const set = (d,f,v) => { (store[d] = store[d]||{})[f]=v; save(); };
+
+    const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const pd = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+    const esc = s => (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+    // Parse miles from a dist string like "~5 mi" or "~8 mi"
+    function parseMiles(dist) {
+      if (!dist) return 0;
+      const m = dist.match(/(\d+(?:\.\d+)?)/);
+      return m ? parseFloat(m[1]) : 0;
+    }
+
+    // Trail-night dates (phase === "trail")
+    const TRAIL_DATES = new Set(["2026-06-23","2026-06-24","2026-06-25"]);
+
+    let SCHEDULE;
+
+    fetch("../trip-plan/schedule.json").then(r=>r.json()).then(schedule => {
+      SCHEDULE = schedule;
+
+      document.getElementById("primary").innerHTML = primaryBlock();
+      renderStatsScaffold(schedule);
+      document.getElementById("sections").innerHTML = sectionsHtml(schedule);
+
+      seedPopulate();
+      wire();
+      refreshAllBadges();
+      updateProgress();
+      updateStats();
+    }).catch(e => {
+      document.getElementById("sections").innerHTML = "<p style='color:#98a1b5'>Couldn't load trip data — open from the june-co-camping folder.</p>";
+      console.error(e);
+    });
+
+    function text(day, field, ph) { return `<input type="text" data-day="${day}" data-field="${field}" placeholder="${ph||""}">`; }
+    function check(day, field, label, cls) {
+      return `<label class="chk ${cls||""}"><input type="checkbox" class="${(cls||"").includes("bagged")?"bagged":"track"}" data-day="${day}" data-field="${field}"> <span>${label}</span></label>`;
+    }
+    function dataCheck(day, field, label) { // not counted in progress stat
+      return `<label class="chk"><input type="checkbox" data-day="${day}" data-field="${field}"> <span>${label}</span></label>`;
+    }
+
+    function primaryBlock() {
+      const d = "prep";
+      return `<h2>Before you go — primary checklist</h2>
+        <div class="sub">Two-person backpacking trip prep &amp; gear. Laura home Sunday morning — keep the Monday drive easy.</div>
+        <div class="checks">
+          <div style="margin: 6px 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted);">Shared gear</div>
+          ${check(d,"gear.tent","Tent + footprint + stakes (2-person)")}
+          ${check(d,"gear.sleepbags","Sleeping bags — rated for alpine June nights (~20°F bag recommended)")}
+          ${check(d,"gear.pads","Sleeping pads (both)")}
+          ${check(d,"gear.stove","Stove + fuel canister(s)")}
+          ${check(d,"gear.cookset","Cookset — pot, spork, mug")}
+          ${check(d,"gear.filter","Water filter / treatment (Sawyer Squeeze or Katadyn)")}
+          ${check(d,"gear.bear","Bear canister or Ursack (Collegiate Peaks Wilderness — required or strongly advised)")}
+          ${check(d,"gear.firstaid","First-aid kit")}
+          ${check(d,"gear.headlamps","Headlamps ×2 + spare batteries")}
+          ${check(d,"gear.nav","Navigation — map (NatGeo or CalTopo print), compass, GPS / phone offline")}
+          ${check(d,"gear.inreach","Satellite messenger (InReach) — charged + contacts updated")}
+          ${check(d,"gear.poles","Trekking poles (both)")}
+          ${check(d,"gear.repair","Repair kit — duct tape, pole sleeve, tent pole repair, needle + thread")}
+          <div style="margin: 10px 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted);">Clothing (each)</div>
+          ${check(d,"clothing.layers","Warm layers — fleece / puffy (alpine June nights are cold)")}
+          ${check(d,"clothing.rain","Rain shells (both) — afternoon storms are reliable in June")}
+          ${check(d,"clothing.sun","Sun protection — hat, sunglasses, SPF")}
+          ${check(d,"clothing.base","Base layers + hiking socks (enough for 3 nights)")}
+          <div style="margin: 10px 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted);">Food</div>
+          ${check(d,"food.plan","Plan meals: 3 breakfasts, 3 lunches, 3 dinners + snacks + coffee")}
+          ${check(d,"food.extra","Pack +1 extra day of food (safety margin)")}
+          ${check(d,"food.grocery","REI stop (fuel, food, gear) + grocery run before leaving KC")}
+          <div style="margin: 10px 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted);">Safety &amp; logistics</div>
+          ${check(d,"safety.itinerary","Share itinerary + trailhead name + expected return time with someone at home")}
+          ${check(d,"safety.checkin","Set InReach check-in plan — at least once per day")}
+          ${check(d,"safety.weather","Check weather + June snowpack / trail conditions (14ers.com, NRCS SNOTEL)")}
+          ${check(d,"safety.atb","America the Beautiful pass (NF access — Collegiate Peaks)")}
+          ${check(d,"safety.regs","Read Collegiate Peaks Wilderness rules: group size ≤15, campfires restricted above treeline, camp 100 ft from water/trails")}
+          ${check(d,"safety.permits","Confirm permit requirements for Pine Creek trailhead")}
+          ${check(d,"safety.laurashift","Laura off 28-hr shift Sunday — plan Monday KC→Denver drive for comfort, not speed")}
+        </div>`;
+    }
+
+    function renderStatsScaffold(schedule) {
+      // Trail miles = sum of hike dist across days that have a hike
+      const trailMiles = schedule.days.reduce((s,d)=> s + parseMiles((d.hike||{}).dist), 0);
+      const trailNights = schedule.days.filter(d => d.phase === "trail").length;
+      const targets = schedule.targets || [];
+
+      document.getElementById("stats").innerHTML = `
+        <div class="stat planned"><div class="big" id="st-miles">${trailMiles}</div><div class="lbl">Trail miles (planned)</div></div>
+        <div class="stat"><div class="big">${trailNights}</div><div class="lbl">Nights out</div></div>
+        <div class="stat played"><div class="big" id="st-bagged">0 / ${targets.length}</div><div class="lbl">Peaks / lakes bagged</div></div>`;
+
+      const targetChecks = targets.map((t,i) =>
+        `<label class="chk bagged"><input type="checkbox" class="bagged" data-day="targets" data-field="target.${i}"> <span>${esc(t)}</span></label>`
+      ).join("");
+      document.getElementById("goal").innerHTML =
+        `🎯 Goals: <b id="st-goalnum">0 / ${targets.length}</b> peaks &amp; lakes bagged
+         <div class="bar"><span id="st-bar"></span></div>
+         <div class="targets">${targetChecks}</div>`;
+    }
+
+    function sectionsHtml(schedule) {
+      // group contiguous days by phase
+      const groups = [];
+      schedule.days.forEach(d => {
+        const last = groups[groups.length-1];
+        if (last && last.phase === d.phase) last.days.push(d);
+        else groups.push({ phase: d.phase, days: [d] });
+      });
+      return groups.map(g => {
+        const ph = schedule.phases[g.phase];
+        const a = pd(g.days[0].date), b = pd(g.days[g.days.length-1].date);
+        const range = `${MON[a.getMonth()]} ${a.getDate()}–${a.getMonth()===b.getMonth()?b.getDate():MON[b.getMonth()]+" "+b.getDate()}`;
+        const hikeTotal = g.days.reduce((s,d)=> s + parseMiles((d.hike||{}).dist), 0);
+        const hikeInfo = hikeTotal > 0 ? ` · <b>${hikeTotal} mi</b> hiking` : "";
+        return `<details class="section" open style="border-left-color:${ph.color}">
+          <summary>
+            <span class="pl" style="color:${ph.color}">${ph.label}</span>
+            <span class="meta">${range} · <b>${g.days.length}</b> days${hikeInfo}</span>
+            <span class="chev">▸</span>
+          </summary>
+          <div class="inner">${g.days.map(d=>dayHtml(d, schedule.phases)).join("")}</div>
+        </details>`;
+      }).join("");
+    }
+
+    function dayHtml(day, phases) {
+      const d = pd(day.date), ph = phases[day.phase], dk = day.date;
+      const isTrailNight = TRAIL_DATES.has(dk);
+      const items = (day.items||[]).map(i=>`<div>• ${esc(i)}</div>`).join("");
+
+      const hikeKnown = day.hike ? `<div><span class="lbl">🥾 Hike:</span> <b>${esc(day.hike.name)}</b> · ${esc(day.hike.dist)} · ${esc(day.hike.gain)} gain${day.hike.note?` — ${esc(day.hike.note)}`:""}</div>` : "";
+      const locked = (day.locked||[]).length ? `<div class="locked">🔒 ${day.locked.map(esc).join(" · ")}</div>` : "";
+
+      // Hike block (only on days with hike data)
+      const hikeBlock = day.hike ? `
+        <h4>Hike — ${esc(day.hike.name)}</h4>
+        <div class="row2">
+          <div class="field"><label>Trail name</label>${text(dk,"hike.name",esc(day.hike.name))}</div>
+          <div class="field"><label>Est. time</label>${text(dk,"hike.time","e.g. 3–4 hrs")}</div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Distance</label>${text(dk,"hike.dist",esc(day.hike.dist))}</div>
+          <div class="field"><label>Elevation gain</label>${text(dk,"hike.gain",esc(day.hike.gain))}</div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Difficulty</label>
+            <select data-day="${dk}" data-field="hike.difficulty">
+              <option value="">TBD</option>
+              <option>Easy</option>
+              <option>Moderate</option>
+              <option>Strenuous</option>
+              <option>Very strenuous</option>
+            </select>
+          </div>
+          <div class="field"><label>Trail / snow conditions</label>${text(dk,"hike.conditions","e.g. clear, patchy snow above 12k")}</div>
+        </div>
+        <div class="field"><label>Permit / regs note</label>${text(dk,"hike.permit","e.g. self-issue permit at TH, no fire above treeline")}</div>
+        ${dataCheck(dk,"hike.conditionsChecked","Trail &amp; snow conditions checked (14ers.com / NRCS)")}` : "";
+
+      // Camp block — trail nights vs town nights
+      let campBlock = "";
+      if (isTrailNight) {
+        campBlock = `
+          <h4>Camp (trail night)</h4>
+          <div class="row2">
+            <div class="field"><label>Campsite name / description</label>${text(dk,"stay.where","e.g. Dispersed site by Pine Creek")}</div>
+            <div class="field"><label>Coordinates (lat, lon)</label>${text(dk,"stay.coords","paste from CalTopo / Gaia — for map lines later")}</div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Water source nearby</label>${text(dk,"stay.water","e.g. Pine Creek, 50 ft")}</div>
+            <div class="field"><label>Bear / food storage plan</label>${text(dk,"stay.bear","e.g. Bear canister, hung from tree")}</div>
+          </div>
+          <div class="field"><label>Flat &amp; sheltered tent spot notes</label>${text(dk,"stay.tentspot","e.g. Level gravel bench above creek, windbreak on W side")}</div>
+          <div class="checks cols" style="margin-top:6px">
+            ${dataCheck(dk,"stay.lnt","100 ft+ from water (LNT)")}
+            ${dataCheck(dk,"stay.reserved","Reserved / permitted")}
+          </div>`;
+      } else if (day.phase === "drive" || day.phase === "home") {
+        campBlock = `
+          <h4>Lodging (town night)</h4>
+          <div class="row2">
+            <div class="field"><label>Place name</label>${text(dk,"stay.where","e.g. Courtyard Louisville CO")}</div>
+            <div class="field"><label>Address</label>${text(dk,"stay.address","Street address")}</div>
+          </div>
+          ${dataCheck(dk,"stay.booked","Booked / confirmed")}`;
+      }
+
+      // Research checklist (only on meaningful days — not home unpack day)
+      let researchBlock = "";
+      if (day.phase !== "prep" && dk !== "2026-06-28") {
+        let checks = "";
+        if (isTrailNight) {
+          checks = `
+            ${check(dk,"chk.findSite","Find a dispersed site — scout CalTopo / Gaia / 14ers.com trip reports")}
+            ${check(dk,"chk.water","Locate water source (creek / lake) near site")}
+            ${check(dk,"chk.storm","Check afternoon-storm forecast (Weather.gov point forecast for the area)")}
+            ${check(dk,"chk.route","Confirm route + mileage for the day")}
+            ${check(dk,"chk.foodstorage","Food-storage plan confirmed (bear canister packed and accessible)")}`;
+        } else if (day.phase === "drive" || day.phase === "home") {
+          checks = `
+            ${check(dk,"chk.lodging","Confirm lodging / hotel booking")}
+            ${check(dk,"chk.stops","Plan fuel + food stops along route")}
+            ${check(dk,"chk.storm","Check weather along drive route")}`;
+        }
+        if (checks) {
+          researchBlock = `<h4>Research checklist</h4><div class="checks">${checks}</div>`;
+        }
+      }
+
+      const hikeMilesVal = parseMiles((day.hike||{}).dist);
+
+      return `<details class="day" style="border-left-color:${ph.color}" data-date="${dk}">
+        <summary>
+          <span class="date">${WD[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}</span>
+          <span class="ttl">${esc(day.title)}</span>
+          <span class="pushright">
+            ${hikeMilesVal > 0 ? `<span class="badge hike-badge">🥾 ${hikeMilesVal} mi</span>` : ""}
+            <span class="badge" id="sb-${dk}">⛺ TBD</span>
+          </span>
+        </summary>
+        <div class="body">
+          ${locked}
+          <div class="known">${hikeKnown}<div><span class="lbl">📍 ${esc(day.location||"")}</span></div>${items}</div>
+          ${hikeBlock}
+          ${campBlock}
+          ${researchBlock}
+
+          <h4>Notes</h4>
+          <textarea data-day="${dk}" data-field="notes" placeholder="Anything else for this day…"></textarea>
+        </div>
+      </details>`;
+    }
+
+    function seedPopulate() {
+      document.querySelectorAll("[data-field]").forEach(el => {
+        const v = get(el.dataset.day, el.dataset.field);
+        if (v === undefined) return;
+        if (el.type === "checkbox") { el.checked = !!v; el.closest(".chk")?.classList.toggle("done", !!v); }
+        else el.value = v;
+      });
+    }
+
+    function wire() {
+      const main = document.querySelector("main");
+      const handler = (e) => {
+        const el = e.target; if (!el.dataset || !el.dataset.field) return;
+        const val = el.type === "checkbox" ? el.checked : el.value;
+        set(el.dataset.day, el.dataset.field, val);
+        if (el.type === "checkbox") {
+          el.closest(".chk")?.classList.toggle("done", el.checked);
+          if (el.classList.contains("track")) updateProgress();
+          if (el.classList.contains("bagged")) { updateStats(); }
+        }
+        if (el.dataset.field.startsWith("stay.")) refreshStay(el.dataset.day);
+      };
+      main.addEventListener("input", handler);
+      main.addEventListener("change", handler);
+      document.getElementById("expand").onclick = () => document.querySelectorAll("details").forEach(d=>d.open=true);
+      document.getElementById("collapse").onclick = () => document.querySelectorAll(".day").forEach(d=>d.open=false);
+      document.getElementById("export").onclick = exportData;
+    }
+
+    function updateProgress() {
+      const all = document.querySelectorAll("input.track");
+      const done = [...all].filter(c=>c.checked).length;
+      document.getElementById("progress").innerHTML = `Checklist: <b>${done}</b> / ${all.length}`;
+    }
+
+    function updateStats() {
+      const bagged = document.querySelectorAll("input.bagged:checked").length;
+      const total = (SCHEDULE.targets || []).length;
+      document.getElementById("st-bagged").textContent = `${bagged} / ${total}`;
+      document.getElementById("st-goalnum").textContent = `${bagged} / ${total}`;
+      document.getElementById("st-bar").style.width = total > 0 ? Math.min(100, bagged/total*100) + "%" : "0%";
+    }
+
+    function refreshStay(date) {
+      const el = document.getElementById("sb-"+date); if (!el) return;
+      const where = get(date,"stay.where"), booked = get(date,"stay.booked");
+      el.className = "badge";
+      if (booked) { el.classList.add("stay-set"); el.textContent = "⛺ booked"; }
+      else if (where) { el.classList.add("stay-set"); el.textContent = "⛺ " + (where.length>16?where.slice(0,16)+"…":where); }
+      else el.textContent = "⛺ TBD";
+    }
+
+    function refreshAllBadges() {
+      document.querySelectorAll(".day").forEach(d => refreshStay(d.dataset.date));
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "june-camping-plan.json"; a.click();
+      URL.revokeObjectURL(a.href);
+    }
+  </script>
+</body>
+</html>

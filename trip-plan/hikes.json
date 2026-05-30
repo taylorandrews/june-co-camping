@@ -1,0 +1,96 @@
+{
+  "_comment": "Source: OpenStreetMap Overpass API, OSM way IDs 186766188 + 167046703 (Pine Creek Trail FS 1467). Trail geometry is real OSM data. Camp positions are approximate -- placed at the computed distance marks along the OSM polyline, not surveyed. Silver King Lake coordinates from OSM way 46178703.",
+  "trail_source": "OpenStreetMap",
+  "osm_way_ids": [186766188, 167046703],
+  "trailhead": {
+    "name": "Pine Creek Trailhead",
+    "lat": 38.998633,
+    "lon": -106.230552,
+    "elevation_ft": 8900,
+    "note": "Pine Creek TH, Chaffee County CO, off CR 388 north of Buena Vista. OSM-confirmed coordinates."
+  },
+  "destination": {
+    "name": "Silver King Lake",
+    "lat": 38.9129,
+    "lon": -106.3696,
+    "elevation_ft": 12632,
+    "note": "Top lake on Pine Creek Trail. OSM way 46178703, elevation 3850.5m."
+  },
+  "days": [
+    {
+      "date": "2026-06-09",
+      "label": "Hike In",
+      "description": "Trailhead to Camp 1 (~5 mi, gain ~1500 ft)",
+      "direction": "in",
+      "from": {
+        "name": "Pine Creek Trailhead",
+        "lat": 38.998633,
+        "lon": -106.230552
+      },
+      "to": {
+        "name": "Camp 1",
+        "lat": 38.9651483,
+        "lon": -106.2895516,
+        "note": "Approximate — placed at 5-mi mark along OSM trail polyline. Dispersed site along the creek."
+      },
+      "target_miles": 5.0,
+      "note": "Arrive at trailhead ~2pm, hike in to dispersed site along the creek."
+    },
+    {
+      "date": "2026-06-10",
+      "label": "Hike Up",
+      "description": "Camp 1 to Camp 2 (~3 mi, gain ~1200 ft)",
+      "direction": "in",
+      "from": {
+        "name": "Camp 1",
+        "lat": 38.9651483,
+        "lon": -106.2895516
+      },
+      "to": {
+        "name": "Camp 2",
+        "lat": 38.947656,
+        "lon": -106.3359792,
+        "note": "Approximate — placed at 8-mi mark along OSM trail polyline. Higher camp closer to the lake."
+      },
+      "target_miles": 3.0,
+      "note": "Move camp higher, position for day hike to Silver King Lake."
+    },
+    {
+      "date": "2026-06-11",
+      "label": "Day Hike to Silver King Lake",
+      "description": "Camp 2 to Silver King Lake and back (~6.7 mi RT, gain ~1500 ft)",
+      "direction": "out-and-back",
+      "from": {
+        "name": "Camp 2",
+        "lat": 38.947656,
+        "lon": -106.3359792
+      },
+      "to": {
+        "name": "Silver King Lake",
+        "lat": 38.9129,
+        "lon": -106.3696,
+        "note": "Top lake on Pine Creek Trail. Elevation ~12,632 ft. OSM-confirmed."
+      },
+      "target_miles": 6.0,
+      "note": "Day hike with light pack. Optional 14er attempt (Mt. Harvard 14,420 ft or Mt. Columbia 14,077 ft)."
+    },
+    {
+      "date": "2026-06-12",
+      "label": "Hike Out",
+      "description": "Camp 2 back to trailhead (~8 mi, descent ~3000 ft)",
+      "direction": "out",
+      "from": {
+        "name": "Camp 2",
+        "lat": 38.947656,
+        "lon": -106.3359792
+      },
+      "to": {
+        "name": "Pine Creek Trailhead",
+        "lat": 38.998633,
+        "lon": -106.230552
+      },
+      "target_miles": 8.0,
+      "note": "Early start. Drive to BV then Louisville."
+    }
+  ]
+}
