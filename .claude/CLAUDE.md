@@ -44,7 +44,35 @@ assets/          # palettes/exports/reference for any visual
   6/11 lake day-hike out-and-back, 6/12 out), ~22.8 trail miles, 3 nights camping.
 - Hike geometry: real OSM/BRouter trails; trailhead solid, upper lake/camp coords
   approximate (note didn't pin them) — flagged in README + build output.
-- Local only so far (served on :8001). Not a git repo / not on GitHub unless asked.
+- Now on GitHub: **taylorandrews/june-co-camping** (public). Phone-viewable stopgap
+  via githack (raw.githack.com/taylorandrews/june-co-camping/main/index.html). A
+  Pages deploy workflow lives on `main` (`.github/workflows/pages.yml`) but Pages
+  must be toggled on **once** by an admin in-browser — the Actions token can't
+  bootstrap it (fails "Resource not accessible by integration").
+
+## TODO — before the trip (mobile + OFFLINE ready)
+
+Goal: usable on a phone with **no cell signal** (Pine Creek has none on-trail).
+This is the gap to close before 6/2026; right now the page needs a connection.
+
+- **Finish hosting / mobile.** Enable GitHub Pages (Settings → Pages → Source).
+  iPhone mobile Safari hides that toggle and "Request Desktop Site" was blocked,
+  so do it from a desktop browser. Target URL:
+  https://taylorandrews.github.io/june-co-camping/ (+ `/plan/`). Once chosen,
+  reconcile the workflow: keep it for "GitHub Actions" source, or delete it +
+  add `.nojekyll` for "Deploy from a branch". Add an apple-touch-icon + web
+  manifest so "Add to Home Screen" launches it full-screen like an app.
+- **Make it OFFLINE-ready (critical):**
+  - Add a service worker that pre-caches index.html, plan/, schedule.json,
+    route_segments.geojson, the Leaflet assets, and map tiles for the Pine Creek
+    bounding box + zoom range. Today the base tiles (CARTO) + Leaflet load from
+    CDNs and need a signal.
+  - Vendor Leaflet locally (drop the unpkg CDN) so the map code works offline.
+  - Snapshot/bundle the area's map tiles (live tile fetch won't work in the
+    field). Route geometry is already baked into route_segments.geojson, so the
+    trail lines render offline once the page + geojson are cached.
+  - Checklist already persists to localStorage — fine offline.
+  - Field fallback regardless: screenshot the map + checklist before losing signal.
 
 ## Built via subagents
 
